@@ -89,6 +89,10 @@ class BytePairEncoder:
 
         for i in range(num_merges):
             stats = self._get_stats(ids)
+
+            if len(stats) == 0:
+                    break
+
             pair = max(stats, key=lambda k: stats[k])
             idx = (
                 self.N_UNICODE_CHARS
