@@ -24,8 +24,11 @@ jobs:
           pip install uv
           uv sync
 
-      - name: Lint And Format
-        run: make lint-and-format
+      - name: Lint 
+        run: make Lint
+
+      - name: Format 
+        run: make format 
 
       - name: Run tests
         run: make test
