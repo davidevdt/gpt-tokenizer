@@ -91,7 +91,7 @@ class BytePairEncoder:
             stats = self._get_stats(ids)
 
             if len(stats) == 0:
-                    break
+                break
 
             pair = max(stats, key=lambda k: stats[k])
             idx = (
