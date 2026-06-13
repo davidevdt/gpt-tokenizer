@@ -1,3 +1,5 @@
+[![CI](https://github.com/davidevdt/gpt-tokenizer/actions/workflows/ci.yaml/badge.svg)](https://github.com/davidevdt/gpt-tokenizer/actions/workflows/ci.yaml)
+
 # gpt-tokenizer
 
 Custom implementation of the `Byte Pair Encoding` tokenizer, as used by GPT. Built based on Andrej Karpathy's video [Let's Build The GPT tokenizer](https://www.youtube.com/watch?v=zduSFxRajkE&list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ). 
