@@ -216,3 +216,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Others 
+notebooks/toy.txt 
+notebooks/tok400.model 
+notebooks/tok400.vocab 
