@@ -1,10 +1,16 @@
+.PHONY: install lint format test check
+
 install:
-	uv sync
+	uv sync --group dev
 
-lint-and-format:
+format:
 	uv run ruff format .
-	uv run ruff check --fix .
-	uv run mypy . 
 
-test: 
-	uv run pytest 
+lint:
+	uv run ruff check .
+	uv run mypy .
+
+test:
+	uv run pytest
+
+check: format lint test
