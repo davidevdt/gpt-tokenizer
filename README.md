@@ -11,6 +11,8 @@ Because of this design, the minimum vocabulary size is 256, corresponding to the
 ### Installation and Setup 
 ```{bash}
 pip install uv 
+uv init 
+uv add git+https://github.com/davidevdt/bpe-tokenizer.git
 make install  
 ```
 
