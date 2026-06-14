@@ -1,6 +1,6 @@
 import pytest
 
-from gpt_tokenizer.byte_pair_encoding import BytePairEncoder
+from bpe_tokenizer.byte_pair_encoding import BytePairEncoder
 
 with open("./tests/data/input_example.txt", "r", encoding="utf-8") as f:
     validation_text = f.read().strip()

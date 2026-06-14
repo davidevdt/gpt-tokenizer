@@ -16,7 +16,7 @@ make install
 
 ### Run the tokenizer 
 ```{python}
-from gpt_tokenizer.byte_pair_encoding import BytePairEncoder 
+from bpe_tokenizer.byte_pair_encoding import BytePairEncoder 
 
 text = "Hello World" 
 bpe = BytePairEncoder()
@@ -26,6 +26,12 @@ enc = bpe.encode(text) # generate tokens
 dec = bpe.decode(enc) # convert back to text 
 
 print(dec == text)
+```
+
+For special tokens: 
+```{python}
+special_tokens = ["<|eos|>"]
+bpe.train(..., special_tokens=special_tokens)
 ```
 
 

@@ -1,3 +1,6 @@
+import re
+
+
 class BytePairEncoder:
     N_UNICODE_CHARS = 256
 
@@ -28,33 +31,56 @@ class BytePairEncoder:
                 i += 1
         return newids
 
-    def encode(self, text: str) -> list[int]:
-        """Given an input string, returns a list of tokens."""
-        for tok in self.special_tokens.keys():
-            text = text.replace(tok, f" {tok} ")
-
+    def _encode_bytes(self, text: str) -> list[int]:
+        """Encode ordinary text (no special tokens)."""
         tokens = list(text.encode("utf-8"))
         while True:
             stats = self._get_stats(tokens)
             valid_pairs = [p for p in stats if p in self.merges]
             if not valid_pairs:
                 break
+            # Apply merges in the order they were learned
             pair = min(valid_pairs, key=lambda p: self.merges[p])
             idx = self.merges[pair]
             tokens = self._merge(tokens, pair, idx)
         return tokens
 
+    def encode(self, text: str) -> list[int]:
+        """Encode text, respecting special tokens."""
+
+        if not self.special_tokens:
+            return self._encode_bytes(text)
+
+        pattern = "(" + "|".join(re.escape(tok) for tok in self.special_tokens) + ")"
+
+        parts = re.split(pattern, text)
+        ids = []
+        for part in parts:
+            if not part:
+                continue
+            if part in self.special_tokens:
+                ids.append(self.special_tokens[part])
+            else:
+                ids.extend(self._encode_bytes(part))
+        return ids
+
     def _get_basic_vocab(self) -> None:
+        """Create unicode-only vocab."""
         self.vocab = {idx: bytes([idx]) for idx in range(self.N_UNICODE_CHARS)}
 
     def decode(self, ids: list[int]) -> str:
-        """Given a list of tokens, returns the corresponding text."""
+        """Decode token ids back to text."""
         if not self.vocab:
             self._get_basic_vocab()
-
-        tokens = b"".join(self.vocab[idx] for idx in ids)
-        text = tokens.decode("utf-8", errors="replace")
-        return text
+        pieces = []
+        for idx in ids:
+            if idx not in self.vocab:
+                raise ValueError(f"Unknown token id: {idx}")
+            pieces.append(self.vocab[idx])
+        return b"".join(pieces).decode(
+            "utf-8",
+            errors="replace",
+        )
 
     @staticmethod
     def _prepare_tokens(text: str) -> list[int]:
@@ -62,8 +88,13 @@ class BytePairEncoder:
         tokens = text.encode("utf-8")
         return list(map(int, tokens))
 
-    def add_special_tokens(self, special_tokens: list[str]) -> None:
-        start = max(self.vocab.keys()) + 1 if self.vocab else 0
+    def _add_special_tokens(self, special_tokens: list[str]) -> None:
+        start = max(self.vocab.keys()) + 1 if self.vocab else -1
+
+        if start == -1:
+            print("Train the tokenizer first.")
+            return
+
         for i, tok in enumerate(special_tokens):
             idx = start + i
             self.vocab[idx] = tok.encode("utf-8")
@@ -94,11 +125,7 @@ class BytePairEncoder:
                 break
 
             pair = max(stats, key=lambda k: stats[k])
-            idx = (
-                self.N_UNICODE_CHARS
-                + i
-                + (0 if not self.vocab else (max(self.vocab.keys()) + 1))
-            )
+            idx = self.N_UNICODE_CHARS + i
             ids = self._merge(ids, pair, idx)
             self.merges[pair] = idx
 
@@ -112,6 +139,6 @@ class BytePairEncoder:
             self.vocab[idx] = self.vocab[p0] + self.vocab[p1]
 
         if special_tokens:
-            self.add_special_tokens(special_tokens)
+            self._add_special_tokens(special_tokens)
 
         print("Training completed.")
