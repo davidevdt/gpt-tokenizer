@@ -1,8 +1,8 @@
-[![CI](https://github.com/davidevdt/gpt-tokenizer/actions/workflows/ci.yaml/badge.svg)](https://github.com/davidevdt/gpt-tokenizer/actions/workflows/ci.yaml)
+[![CI](https://github.com/davidevdt/gpt-tokenizer/actions/workflows/ci.yaml/badge.svg)](https://github.com/davidevdt/gpt-tokenizer/actions/workflows/ci.yaml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-# gpt-tokenizer
+# bpe-tokenizer
 
-Custom implementation of the `Byte Pair Encoding` tokenizer, as used by GPT. Built based on Andrej Karpathy's video [Let's Build The GPT tokenizer](https://www.youtube.com/watch?v=zduSFxRajkE&list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ). 
+Custom implementation of the `Byte Pair Encoding` tokenizer, emulating the GPT-2's one. Built based on Andrej Karpathy's video [Let's Build The GPT tokenizer](https://www.youtube.com/watch?v=zduSFxRajkE&list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ). 
 
 #### Key detail
 This tokenizer is Unicode byte-based, meaning it operates on UTF-8 encoded bytes.
